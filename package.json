@@ -11,9 +11,9 @@
   },
   "dependencies": {
     "@cgdangelo/talent-parser-goldsrc": "0.1.5",
-    "three": "0.186.1"
+    "three": "0.187.0"
   },
   "devDependencies": {
-    "@types/three": "0.186.0"
+    "@types/three": "0.187.0"
   }
 }
