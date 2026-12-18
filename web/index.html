@@ -20,10 +20,11 @@
 </head>
 <body>
   <h1>zp-replay PoC: posição do gravador a partir de um .dem</h1>
+  <label for="file">Arquivo .dem:</label>
   <input id="file" type="file" accept=".dem">
-  <div id="status">Escolha um arquivo .dem. O parse roda neste navegador; nada é enviado.</div>
-  <canvas id="view" width="640" height="640"></canvas>
-  <div><input id="scrub" type="range" min="0" max="0" value="0" step="1" disabled></div>
+  <div id="status" role="status">Escolha um arquivo .dem. O parse roda neste navegador; nada é enviado.</div>
+  <canvas id="view" width="640" height="640" role="img" aria-label="Trajetória do gravador no mapa"></canvas>
+  <div><input id="scrub" type="range" min="0" max="0" value="0" step="1" disabled aria-label="Tempo do replay"></div>
   <script type="module" src="main.js"></script>
 </body>
 </html>
