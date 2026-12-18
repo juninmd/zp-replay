@@ -23,6 +23,7 @@ let replayView: ReplayView | null = null;
 let replayEnd = 0;
 let playing = false;
 let t = 0;
+let replayError: string | null = null;
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -194,13 +195,14 @@ async function main() {
       await loadReplay(replayName);
     } catch (err) {
       replayView = null;
-      status.textContent = `Erro ao carregar replay: ${(err as Error).message}`;
+      replayError = `Erro ao carregar replay: ${(err as Error).message}`;
     }
   }
 
   resize();
   window.addEventListener("resize", resize);
   setMode("overview");
+  if (replayError) status.textContent = replayError;
   if (replayView) setTime(0);
   let last = performance.now();
   renderer.setAnimationLoop((now) => {
@@ -217,7 +219,7 @@ async function main() {
     renderer.render(scene, mode === "overview" ? ortho : perspective);
   });
   status.dataset.ready = "1";
-  if (!status.textContent?.startsWith("Erro")) status.textContent = describe();
+  if (!replayError) status.textContent = describe();
   console.info(`faces=${map.faces.length} triangles=${mesh.triangles} spawns=${spawns.length}`);
 }
 
