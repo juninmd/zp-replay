@@ -12,6 +12,7 @@ zp-replay: a proof of concept that parses a GoldSrc demo (`.dem`) in the browser
 
 ```bash
 bun install
+bun run build          # builds the WASM and bundles web/map-app.js
 bun run build:wasm      # cargo build --release for wasm32, then copies the .wasm into web/
 bun run build:web       # bundles web/src/map-app.ts into web/map-app.js
 bun run test            # runs the pretest hook (rustup target add + build:wasm), then bun test
