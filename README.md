@@ -70,14 +70,14 @@ git clone https://github.com/juninmd/zp-replay.git
 cd zp-replay
 bun install
 bun run build:wasm     # compila o crate e copia o .wasm para web/
-bun run test           # 22 pass, 4 skip, 0 fail num clone sem demos locais
+bun run test           # 29 pass, 4 skip, 0 fail num clone sem demos locais
 bun scripts/serve.ts   # http://localhost:8080
 ```
 
 ### Viewer 2D
 
 Abra `http://localhost:8080/` e escolha um `.dem`. O `web/zp_replay_wasm.wasm` é gerado por
-`bun run build:wasm` e é gitignored; sem ele a página não carrega.
+`bun run build:wasm` e é gitignored; sem ele o parse no browser não funciona.
 
 ### Viewer 3D
 
@@ -136,7 +136,7 @@ em `src/parse/macros.rs`, que o `rustc` atual rejeita — sem o patch o crate n�
 bun run test
 ```
 
-Resultado num clone limpo, com Bun 1.3.13 e Rust 1.99.1: **22 pass, 4 skip, 0 fail**.
+Resultado num clone limpo, com Bun 1.4.4 e Rust 1.100.1: **29 pass, 4 skip, 0 fail**.
 
 Os 4 skips são fixtures que não estão no repositório:
 
@@ -187,8 +187,9 @@ conter tudo isso; ele continua sendo seu arquivo.
   como partida.
 - Overview calibrado do mapa para escala real.
 - Sanitização antes de publicar qualquer replay.
-- O repositório não tem workflow próprio de build ou teste do wasm: `validate.yml` chama a
-  validação padrão do `juninmd/base-actions`, e o build/teste acima foram rodados localmente.
+- Não há workflow próprio de build ou teste: `validate.yml` chama o reusable workflow do
+  `juninmd/base-actions`, que instala as dependências e roda `bun run test` (além do build
+  quando `package.json` define o script `build`).
 
 ## Licença
 
